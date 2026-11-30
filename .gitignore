@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.wrangler/
+
+# Secrets & local environment variables (NEVER commit)
+.env
+.env.*
+.dev.vars
+!.dev.vars.example
+
+# Google Apps Script clasp local credentials & project ID
+.clasprc.json
+.clasp.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
