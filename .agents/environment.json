@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; touch \"$HOME/.bashrc\"; sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; mkdir -p \"$HOME/.npm-global\"; npm config set prefix \"$HOME/.npm-global\"; grep -qxF 'export PATH=\"$HOME/.npm-global/bin:$PATH\"' \"$HOME/.bashrc\" || echo 'export PATH=\"$HOME/.npm-global/bin:$PATH\"' >> \"$HOME/.bashrc\"; export PATH=\"$HOME/.npm-global/bin:$PATH\"; if ! command -v wrangler >/dev/null 2>&1 || ! command -v clasp >/dev/null 2>&1 || ! command -v tsc >/dev/null 2>&1; then npm install -g --no-audit --no-fund wrangler @google/clasp typescript; fi; if [ -f worker/package-lock.json ]; then npm --prefix worker ci --no-audit --no-fund; elif [ -f worker/package.json ]; then npm --prefix worker install --no-audit --no-fund; fi"
+}
